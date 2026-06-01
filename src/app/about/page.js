@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, ArrowRight } from "lucide-react";
+import { FileText, ArrowRight, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import Sidebar from "../components/Sidebar";
 
@@ -27,6 +27,17 @@ export default function AboutPage() {
               <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#1c1c1c]">
                 Основные сведения
               </h1>
+            </div>
+
+            {/* Кнопка Назад */}
+            <div className="mb-6">
+              <Link 
+                href="/" 
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-400 hover:text-[#b58b55] transition"
+              >
+                <ArrowLeft size={14} />
+                На главную страницу
+              </Link>
             </div>
 
             {/* Текст или описание раздела */}

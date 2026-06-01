@@ -40,11 +40,19 @@ export default function Navbar() {
 
   // Список подразделов для "Сведений"
   const subItems = [
-    "Основные сведения", "Структура и органы управления", "Документы", 
-    "Образование", "Руководство. Педагогический состав", "Материально-техническое обеспечение", 
-    "Платные образовательные услуги", "Финансово-хозяйственная деятельность", 
-    "Вакантные места для приема (перевода)", "Стипендии и меры поддержки", 
-    "Международное сотрудничество", "Организация питания в ОО", "Образовательные стандарты и требования"
+    { title: "Основные сведения", path: "/about" },
+    { title: "Структура и органы управления", path: "/about/structure" },
+    { title: "Документы", path: "/about/documents" },
+    { title: "Образование", path: "/about/education" },
+    { title: "Руководство. Педагогический состав", path: "/about/management" },
+    { title: "Материально-техническое обеспечение", path: "/about/facilities" },
+    { title: "Платные образовательные услуги", path: "/about/paid-services" },
+    { title: "Финансово-хозяйственная деятельность", path: "/about/finance" },
+    { title: "Вакантные места для приема (перевода)", path: "/about/vacancies" },
+    { title: "Стипендии и меры поддержки", path: "/about/scholarships" },
+    { title: "Международное сотрудничество", path: "/about/international" },
+    { title: "Организация питания в ОО", path: "/about/catering" },
+    { title: "Образовательные стандарты и требования", path: "/about/standards" },
   ];
 
   useEffect(() => {
@@ -135,14 +143,15 @@ export default function Navbar() {
             </div>
 
             {subItems.map((subItem, subIdx) => (
-              <a
+              <Link
                 key={subIdx}
-                href={subIdx}
+                href={subItem.path}
+                onClick={() => setIsOpen(false)}
                 className="group flex items-center justify-between py-2.5 px-4 rounded-xl hover:bg-[#b58b55]/5 text-[13px] text-gray-600 hover:text-[#b58b55] font-medium transition duration-200"
               >
-                <span className="truncate pr-2">{subItem}</span>
+                <span className="truncate pr-2">{subItem.title}</span>
                 <ArrowUpRight size={14} className="opacity-0 group-hover:opacity-100 text-[#b58b55] transition duration-200 shrink-0" />
-              </a>
+              </Link>
             ))}
           </motion.div>
         )}
